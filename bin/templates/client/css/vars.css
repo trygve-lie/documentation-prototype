@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Colour palette
+   -------------------------------------------------------------------------- */
+
+:root {
+  --c-white: #ffffff;
+  --c-black: #000000;
+
+  --c-gray-1: #dddde3;
+  --c-gray-2: #e4e4e9;
+  --c-gray-3: #ebebef;
+  --c-gray-soft: rgba(142, 150, 170, 0.14);
+
+  --c-indigo-1: #3451b2;
+  --c-indigo-2: #3a5ccc;
+  --c-indigo-3: #5672cd;
+  --c-indigo-soft: rgba(100, 108, 255, 0.14);
+
+  --c-green-1: #18794e;
+  --c-green-soft: rgba(16, 185, 129, 0.14);
+
+  --c-yellow-1: #915930;
+  --c-yellow-soft: rgba(234, 179, 8, 0.14);
+
+  --c-red-1: #b8272c;
+  --c-red-soft: rgba(244, 63, 94, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-gray-1: #515c67;
+    --c-gray-2: #414853;
+    --c-gray-3: #32363f;
+    --c-gray-soft: rgba(101, 117, 133, 0.16);
+
+    --c-indigo-1: #a8b1ff;
+    --c-indigo-2: #5c73e7;
+    --c-indigo-3: #3e63dd;
+    --c-indigo-soft: rgba(100, 108, 255, 0.16);
+
+    --c-green-1: #3dd68c;
+    --c-green-soft: rgba(16, 185, 129, 0.16);
+
+    --c-yellow-1: #f9b44e;
+    --c-yellow-soft: rgba(234, 179, 8, 0.16);
+
+    --c-red-1: #f66f81;
+    --c-red-soft: rgba(244, 63, 94, 0.16);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Semantic colours — light
+   -------------------------------------------------------------------------- */
+
+:root {
+  --c-bg:      #ffffff;
+  --c-bg-alt:  #f6f6f7;
+  --c-bg-soft: #f6f6f7;
+
+  --c-border:  #c2c2c4;
+  --c-divider: #e2e2e3;
+
+  --c-text-1: #000000;
+  --c-text-2: #000000;
+  --c-text-3: #555555;
+
+  --c-brand-1:    var(--c-indigo-1);
+  --c-brand-2:    var(--c-indigo-2);
+  --c-brand-soft: var(--c-indigo-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg:      #1b1b1f;
+    --c-bg-alt:  #161618;
+    --c-bg-soft: #202127;
+
+    --c-border:  #3c3f44;
+    --c-divider: #2e2e32;
+
+    --c-text-1: #ffffff;
+    --c-text-2: #ffffff;
+    --c-text-3: #aaaaaa;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+:root {
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+:root {
+  --header-height:  60px;
+  --sidebar-width:  260px;
+  --aside-width:    240px;
+  --layout-max-width: 1440px;
+
+  --z-header:   30;
+  --z-sidebar:  25;
+  --z-backdrop: 20;
+}

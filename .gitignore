@@ -1,3 +1,7 @@
+# Project files
+assets/css
+assets/js
+
 # Logs
 logs
 *.log
