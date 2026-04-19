@@ -1,64 +1,37 @@
-/**
- * @typedef {{ label: string, href: string | null, children: RenderNode[] }} RenderNode
- */
+import { visit } from 'unist-util-visit';
 
-/**
- * Converts a markdown-it token stream directly to a render tree.
- * h2 headings become roots; h3 headings nest under the preceding h2.
- *
- * @param {object[]} tokens
- * @returns {RenderNode[]}
- */
-export const toRenderTree = (tokens) => {
-  const roots = [];
-  let currentH2 = null;
-  for (let i = 0; i < tokens.length; i++) {
-    if (tokens[i].type !== 'heading_open') continue;
-    const level = parseInt(tokens[i].tag.slice(1));
-    if (level < 2 || level > 3) continue;
-    const id = tokens[i].attrGet('id');
-    const text = tokens[i + 1].children
-      .filter((t) => t.type === 'text' || t.type === 'code_inline')
-      .map((t) => t.content)
-      .join('');
-    if (!id) continue;
-    const node = { label: text, href: `#${id}`, children: [] };
-    if (level === 2) { roots.push(node); currentH2 = node; }
-    else if (level === 3 && currentH2) { currentH2.children.push(node); }
-  }
-  return roots;
+const extractText = (node) => {
+  if (node.type === 'text') return node.value;
+  if (node.children) return node.children.map(extractText).join('');
+  return '';
 };
 
-/**
- * Renders a single TOC node to HTML.
- *
- * @param {RenderNode} node
- * @returns {string}
- */
+export const tocPlugin = () => (tree, file) => {
+  const roots = [];
+  let currentH2 = null;
+
+  visit(tree, 'element', (node) => {
+    if (node.tagName !== 'h2' && node.tagName !== 'h3') return;
+    const id = node.properties?.id;
+    if (!id) return;
+    const entry = { label: extractText(node), href: `#${id}`, children: [] };
+    if (node.tagName === 'h2') {
+      roots.push(entry);
+      currentH2 = entry;
+    } else if (currentH2) {
+      currentH2.children.push(entry);
+    }
+  });
+
+  file.data.toc = roots;
+};
+
 const renderNode = ({ label, href, children }) => {
-  const nested = children.length
-    ? `<ul>${children.map(renderNode).join('')}</ul>`
-    : '';
+  const nested = children.length ? `<ul>${children.map(renderNode).join('')}</ul>` : '';
   return `<li><a href="${href}">${label}</a>${nested}</li>`;
 };
 
-/**
- * Renders an array of render nodes to a TOC HTML string.
- *
- * @param {RenderNode[]} nodes
- * @returns {string}
- */
 export const renderToc = (nodes) => {
   if (!nodes.length) return '';
   return `<ul>${nodes.map(renderNode).join('')}</ul>`;
 };
-
-/**
- * Converts a markdown-it token stream to a rendered TOC HTML string.
- *
- * @param {object[]} tokens
- * @returns {string}
- */
-export const toc = (tokens) => renderToc(toRenderTree(tokens));
-
-export default toc;

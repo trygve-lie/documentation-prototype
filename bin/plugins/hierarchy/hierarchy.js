@@ -32,7 +32,8 @@ export default fp(
           const { key } = request.routeOptions.config;
           const file = fastify.db.get(key);
           try {
-            return reply.mdHTML(file, document, fastify.navigation.render(key));
+            const base = `${request.protocol}://${request.host}`;
+            return reply.mdHTML(file, document, fastify.navigation.render(key), base);
           } catch {
             return reply.code(404).type('text/plain').send('404 Not Found');
           }
@@ -47,7 +48,8 @@ export default fp(
           const { key } = request.routeOptions.config;
           const file = fastify.db.get(key);
           try {
-            return reply.mdRAW(file);
+            const base = `${request.protocol}://${request.host}`;
+            return reply.mdRAW(file, base);
           } catch {
             return reply.code(404).type('text/plain').send('404 Not Found');
           }

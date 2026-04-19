@@ -1,54 +1,67 @@
-import MarkdownIt from 'markdown-it';
-import anchor from 'markdown-it-anchor';
-import hljs from 'highlight.js/lib/core';
-import html from 'highlight.js/lib/languages/xml';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import remarkRehype from 'remark-rehype';
+import remarkStringify from 'remark-stringify';
+import rehypeRaw from 'rehype-raw';
+import rehypeSlug from 'rehype-slug';
+import rehypeHighlight from 'rehype-highlight';
+import rehypeStringify from 'rehype-stringify';
+
 import javascript from 'highlight.js/lib/languages/javascript';
-import css from 'highlight.js/lib/languages/css';
 import bash from 'highlight.js/lib/languages/bash';
 import json from 'highlight.js/lib/languages/json';
+import xml from 'highlight.js/lib/languages/xml';
+import css from 'highlight.js/lib/languages/css';
+
 import fp from 'fastify-plugin';
+import { tocPlugin, renderToc } from './toc.js';
+import { linkRewritePlugin } from './links.js';
 
-import toc from './toc.js';
+const htmlProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(linkRewritePlugin)
+  .use(remarkRehype, { allowDangerousHtml: true })
+  .use(rehypeRaw)
+  .use(rehypeSlug)
+  .use(rehypeHighlight, {
+    languages: {
+      javascript, js: javascript, jsx: javascript,
+      bash, shell: bash, sh: bash,
+      json,
+      html: xml, xml, svg: xml,
+      css,
+    },
+  })
+  .use(tocPlugin)
+  .use(rehypeStringify);
 
-hljs.registerLanguage('javascript', javascript);
-hljs.registerLanguage('shell', bash);
-hljs.registerLanguage('bash', bash);
-hljs.registerLanguage('json', json);
-hljs.registerLanguage('html', html);
-hljs.registerLanguage('jsx', javascript);
-hljs.registerLanguage('xml', html);
-hljs.registerLanguage('svg', html);
-hljs.registerLanguage('css', css);
-hljs.registerLanguage('sh', bash);
-
-const md = new MarkdownIt({
-  html: true,
-  highlight: (str, lang) => {
-    if (lang && hljs.getLanguage(lang)) {
-      return `<pre><code class="hljs language-${lang}">${hljs.highlight(str, { language: lang, ignoreIllegals: true }).value}</code></pre>`;
-    }
-    return `<pre><code class="hljs">${md.utils.escapeHtml(str)}</code></pre>`;
-  },
-});
-
-md.use(anchor);
+const rawProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(linkRewritePlugin)
+  .use(remarkStringify);
 
 export default fp(
   async (fastify, {} = {}) => {
 
     // NB: An arrow function will break use of 'this'
-    fastify.decorateReply('mdHTML', function (markdown, template, sidebar = '') {
+    fastify.decorateReply('mdHTML', async function (markdown, template, sidebar = '', base = '') {
       const { data, content } = markdown;
-      const tokens = md.parse(content, {});
-      const aside = toc(tokens);
-      const body = md.renderer.render(tokens, md.options, {});
+      const vfile = { value: content, data: { base, extension: '.html' } };
+      const result = await htmlProcessor.process(vfile);
+      const body = String(result);
+      const aside = renderToc(result.data.toc ?? []);
       return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside));
     });
 
     // NB: An arrow function will break use of 'this'
-    fastify.decorateReply('mdRAW', function (markdown) {
+    fastify.decorateReply('mdRAW', async function (markdown, base = '') {
       const { content } = markdown;
-      return this.type('text/markdown; charset=utf-8').send(content);
+      const vfile = { value: content, data: { base, extension: '.md' } };
+      const result = await rawProcessor.process(vfile);
+      return this.type('text/markdown; charset=utf-8').send(String(result));
     });
   },
   {

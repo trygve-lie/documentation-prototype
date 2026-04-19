@@ -1,5 +1,5 @@
 {
-  "name": "components",
+  "name": "ds-documentation",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -19,7 +19,14 @@
     "gray-matter": "4.0.3",
     "highlight.js": "11.11.1",
     "lru-cache": "11.3.5",
-    "markdown-it": "14.1.1",
-    "markdown-it-anchor": "9.2.0"
+    "rehype-highlight": "7.0.2",
+    "rehype-raw": "7.0.0",
+    "rehype-slug": "6.0.0",
+    "rehype-stringify": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.1.0"
   }
 }
