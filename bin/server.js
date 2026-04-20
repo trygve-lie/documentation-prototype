@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 
 import fastifyCompress from '@fastify/compress';
+import fastifyEtag from '@fastify/etag';
 import fastifyStatic from '@fastify/static';
 import Fastify from 'fastify';
 
@@ -21,6 +22,7 @@ const app = Fastify({
 });
 
 await app.register(fastifyCompress, { encodings: ['br'] });
+await app.register(fastifyEtag);
 
 await app.register(pluginDatabase, {});
 await app.register(pluginNavigation, {});
@@ -35,12 +37,14 @@ await app.register(fastifyStatic, {
   root: join(process.cwd(), 'assets'),
   prefix: '/assets/',
   decorateReply: false,
+  maxAge: 3600 * 1000,
 });
 
 await app.register(fastifyStatic, {
   root: join(process.cwd(), 'static'),
   prefix: '/static/',
   decorateReply: false,
+  maxAge: 3600 * 1000,
 });
 
 app.get('/', async (request, reply) => {

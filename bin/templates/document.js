@@ -4,9 +4,11 @@ export default (body, meta = {}, sidebar = '', aside = '') => `<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${meta.title ? `${meta.title} - Docs` : 'Docs'}</title>
+    <link rel="preload" href="/assets/css/main.css" as="style">
+    <link rel="preload" href="/assets/css/highlight.css" as="style">
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/assets/css/highlight.css">
-    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/main.js" defer></script>
   </head>
   <body>
     <input type="checkbox" id="nav-toggle" class="nav-toggle-input">

@@ -28,6 +28,7 @@ export default fp(
 
     fastify.addHook('onSend', async (request, reply, payload) => {
       if (isExcluded(request.url)) return payload;
+      reply.header('cache-control', 'public, no-cache');
       const key = createCacheKey(request);
       if (cache.has(key)) {
         return payload;
