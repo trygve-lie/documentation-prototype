@@ -47,13 +47,13 @@ export default fp(
   async (fastify, {} = {}) => {
 
     // NB: An arrow function will break use of 'this'
-    fastify.decorateReply('mdHTML', async function (markdown, template, sidebar = '', base = '') {
+    fastify.decorateReply('mdHTML', async function (markdown, template, sidebar = '', base = '', pagination = '') {
       const { data, content } = markdown;
       const vfile = { value: content, data: { base, extension: '.html' } };
       const result = await htmlProcessor.process(vfile);
       const body = String(result);
       const aside = renderToc(result.data.toc ?? []);
-      return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside));
+      return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside, pagination));
     });
 
     // NB: An arrow function will break use of 'this'

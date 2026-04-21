@@ -1,4 +1,4 @@
-export default (body, meta = {}, sidebar = '', aside = '') => `<!doctype html>
+export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -40,7 +40,7 @@ export default (body, meta = {}, sidebar = '', aside = '') => `<!doctype html>
     <label for="nav-toggle" class="nav-backdrop"></label>
     <div class="page">
       <nav class="sidebar" aria-label="Sidebar navigation">${sidebar}</nav>
-      <main id="main" class="main" tabindex="-1">${body}</main>
+      <main id="main" class="main" tabindex="-1">${body}${pagination}</main>
       <aside class="toc" aria-label="On this page">${aside}</aside>
     </div>
   </body>

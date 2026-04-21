@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import fp from 'fastify-plugin';
 
 import document from '../../templates/document.js';
+import { renderPagination } from '../navigation/pagination.js';
 
 export default fp(
   async (fastify, {} = {}) => {
@@ -36,7 +37,9 @@ export default fp(
           const file = fastify.db.get(key);
           try {
             const base = `${request.protocol}://${request.host}`;
-            return reply.mdHTML(file, document, fastify.navigation.render(key), base);
+            const { prev, next } = fastify.navigation.neighbors(key);
+            const pagination = renderPagination(prev, next);
+            return reply.mdHTML(file, document, fastify.navigation.render(key), base, pagination);
           } catch {
             return reply.code(404).type('text/plain').send('404 Not Found');
           }
