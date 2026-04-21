@@ -7,7 +7,10 @@ import document from '../../templates/document.js';
 
 export default fp(
   async (fastify, {} = {}) => {
-    const matches = glob('{elements,docs}/**/*.md', { cwd: process.cwd() });
+    const matches = glob('{elements,docs}/**/*.md', {
+      cwd: process.cwd(),
+      exclude: (entry) => entry?.startsWith('.') || entry?.includes('node_modules') || entry?.includes('README.md'),
+    });
     for await (const match of matches) {
       const markdown = await readFile(match, 'utf-8');
       const { content, data } = matter(markdown);

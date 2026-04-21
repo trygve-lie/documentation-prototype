@@ -28,7 +28,7 @@ const sortChildren = (children, ordering) => {
     children.sort((a, b) => a.name.localeCompare(b.name));
     return;
   }
-  const orderIndex = new Map(ordering.map((name, i) => [name, i]));
+  const orderIndex = new Map(ordering.map((name, i) => [name.replace(/\.md$/i, ''), i]));
   children.sort((a, b) => {
     const ai = orderIndex.get(a.name) ?? Infinity;
     const bi = orderIndex.get(b.name) ?? Infinity;

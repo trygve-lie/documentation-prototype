@@ -4,13 +4,28 @@ export default (body, meta = {}, sidebar = '', aside = '') => `<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${meta.title ? `${meta.title} - Docs` : 'Docs'}</title>
+    <style>
+      .cloak:has(:not(:defined)) { animation: 2s step-end fouce-cloak; }
+      @keyframes fouce-cloak {
+          from { opacity: 0; }
+          to { opacity: 1; }
+      }
+    </style>
     <link rel="preload" href="/assets/css/main.css" as="style">
     <link rel="preload" href="/assets/css/highlight.css" as="style">
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/assets/css/highlight.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "lit": "/assets/js/libs/lit.js"
+        }
+    }
+    </script>
+    <script type="module" src="/assets/js/components.js" defer></script>
     <script type="module" src="/assets/js/main.js" defer></script>
   </head>
-  <body>
+  <body class="cloak">
     <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="header">
