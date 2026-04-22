@@ -1,3 +1,7 @@
+import { renderThunked, html } from '@lit-labs/ssr';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
@@ -51,9 +55,21 @@ export default fp(
       const { data, content } = markdown;
       const vfile = { value: content, data: { base, extension: '.html' } };
       const result = await htmlProcessor.process(vfile);
-      const body = String(result);
+
+      const body = unsafeHTML(result.toString());
       const aside = renderToc(result.data.toc ?? []);
-      return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside, pagination));
+
+      this.headers({
+          "content-type": "text/html;charset=utf-8",
+      });
+
+      const page = template(body, data, sidebar, aside, pagination);
+
+      return this.send(await collectResult(renderThunked(page, {
+        deferHydration: false
+      })));
+
+      // return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside, pagination));
     });
 
     // NB: An arrow function will break use of 'this'

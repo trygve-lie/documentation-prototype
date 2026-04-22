@@ -1,4 +1,6 @@
-export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => `<!doctype html>
+import { html } from '@lit-labs/ssr';
+
+export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => html`<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">

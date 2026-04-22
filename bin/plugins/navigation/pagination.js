@@ -1,3 +1,6 @@
+import { html } from '@lit-labs/ssr';
+import { nothing } from 'lit';
+
 /**
  * Flattens the render tree into an ordered list of linked nodes via depth-first traversal.
  *
@@ -15,25 +18,19 @@ export const flattenTree = (nodes) => {
 };
 
 /**
- * Renders prev/next pagination HTML.
- *
  * @param {{ href: string, label: string } | null} prev
  * @param {{ href: string, label: string } | null} next
- * @returns {string}
  */
 export const renderPagination = (prev, next) => {
-  if (!prev && !next) return '';
-  const prevHtml = prev
-    ? `<a href="${prev.href}" class="pagination-prev">
-        <span class="pagination-hint">Previous</span>
-        <span class="pagination-title">${prev.label}</span>
-      </a>`
-    : '';
-  const nextHtml = next
-    ? `<a href="${next.href}" class="pagination-next">
-        <span class="pagination-hint">Next</span>
-        <span class="pagination-title">${next.label}</span>
-      </a>`
-    : '';
-  return `<nav class="pagination" aria-label="Page navigation">${prevHtml}${nextHtml}</nav>`;
+  if (!prev && !next) return nothing;
+  return html`<nav class="pagination" aria-label="Page navigation">
+    ${prev ? html`<a href="${prev.href}" class="pagination-prev">
+      <span class="pagination-hint">Previous</span>
+      <span class="pagination-title">${prev.label}</span>
+    </a>` : nothing}
+    ${next ? html`<a href="${next.href}" class="pagination-next">
+      <span class="pagination-hint">Next</span>
+      <span class="pagination-title">${next.label}</span>
+    </a>` : nothing}
+  </nav>`;
 };

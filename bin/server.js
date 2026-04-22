@@ -1,5 +1,8 @@
 import { join } from 'node:path';
 
+import { renderThunked, html } from '@lit-labs/ssr';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
+
 import fastifyCompress from '@fastify/compress';
 import fastifyEtag from '@fastify/etag';
 import fastifyStatic from '@fastify/static';
@@ -12,6 +15,7 @@ import pluginMarkdown from './plugins/markdown/markdown.js';
 import pluginCaching from './plugins/caching/caching.js';
 
 import document from './templates/document.js';
+import search from './templates/search.js';
 
 const app = Fastify({ 
   logger: true, 
@@ -48,7 +52,15 @@ await app.register(fastifyStatic, {
 });
 
 app.get('/', async (request, reply) => {
-  return reply.type('text/html').send(document(`<h1>Welcome to WARP</h1>`, { title: 'Welcome to WARP' }));
+  reply.headers({
+      "content-type": "text/html;charset=utf-8",
+  });
+
+  const page = document(html`<h1>Hello hello</h1>`, { title: 'Welcome to WARP' });
+
+  return reply.send(await collectResult(renderThunked(page, {
+    deferHydration: false
+  })));
 });
 
 app.get('/llms.txt', async (request, reply) => {
@@ -77,6 +89,21 @@ app.get('/llms.txt', async (request, reply) => {
 
   const content = `# Documentation\n\n> An overview of all documents available on this server.\n\n${sections}\n`;
   return reply.mdRAW({ content });
+});
+
+app.get('/search', async (request, reply) => {
+  const q = (request.query.q ?? '').trim();
+  const ftsQuery = q.split(/\s+/).filter(Boolean).map(t => `${t.replace(/["*^]/g, '')}*`).join(' ');
+  let results = [];
+  try {
+    results = ftsQuery ? app.db.search(ftsQuery) : [];
+  } catch {
+    results = [];
+  }
+  const sidebar = app.navigation.render('');
+  const page = document(search(q, results), { title: 'Search' }, sidebar);
+  reply.headers({ 'content-type': 'text/html;charset=utf-8' });
+  return reply.send(await collectResult(renderThunked(page, { deferHydration: false })));
 });
 
 app.get('/search-index.json', async (request, reply) => {

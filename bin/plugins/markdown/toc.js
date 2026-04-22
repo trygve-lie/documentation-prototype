@@ -1,4 +1,6 @@
 import { visit } from 'unist-util-visit';
+import { html } from '@lit-labs/ssr';
+import { nothing } from 'lit';
 
 const extractText = (node) => {
   if (node.type === 'text') return node.value;
@@ -27,11 +29,11 @@ export const tocPlugin = () => (tree, file) => {
 };
 
 const renderNode = ({ label, href, children }) => {
-  const nested = children.length ? `<ul>${children.map(renderNode).join('')}</ul>` : '';
-  return `<li><a href="${href}">${label}</a>${nested}</li>`;
+  const nested = children.length ? html`<ul>${children.map(renderNode)}</ul>` : nothing;
+  return html`<li><a href="${href}">${label}</a>${nested}</li>`;
 };
 
 export const renderToc = (nodes) => {
-  if (!nodes.length) return '';
-  return `<ul>${nodes.map(renderNode).join('')}</ul>`;
+  if (!nodes.length) return nothing;
+  return html`<ul>${nodes.map(renderNode)}</ul>`;
 };
