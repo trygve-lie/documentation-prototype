@@ -2,23 +2,25 @@ import { renderThunked, html } from '@lit-labs/ssr';
 import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
-import { unified } from 'unified';
-import remarkParse from 'remark-parse';
-import remarkGfm from 'remark-gfm';
-import remarkRehype from 'remark-rehype';
 import remarkStringify from 'remark-stringify';
-import rehypeRaw from 'rehype-raw';
-import rehypeSlug from 'rehype-slug';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeStringify from 'rehype-stringify';
+import remarkRehype from 'remark-rehype';
+import remarkParse from 'remark-parse';
+import rehypeSlug from 'rehype-slug';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import { unified } from 'unified';
 
 import javascript from 'highlight.js/lib/languages/javascript';
 import bash from 'highlight.js/lib/languages/bash';
 import json from 'highlight.js/lib/languages/json';
 import xml from 'highlight.js/lib/languages/xml';
 import css from 'highlight.js/lib/languages/css';
+import yaml from 'highlight.js/lib/languages/yaml';
 
 import fp from 'fastify-plugin';
+
 import { tocPlugin, renderToc } from './toc.js';
 import { linkRewritePlugin } from './links.js';
 
@@ -33,8 +35,9 @@ const htmlProcessor = unified()
     languages: {
       javascript, js: javascript, jsx: javascript,
       bash, shell: bash, sh: bash,
-      json,
       html: xml, xml, svg: xml,
+      yaml, yml: yaml,
+      json,
       css,
     },
   })
@@ -58,18 +61,15 @@ export default fp(
 
       const body = unsafeHTML(result.toString());
       const aside = renderToc(result.data.toc ?? []);
+      const page = template(body, data, sidebar, aside, pagination);
 
       this.headers({
           "content-type": "text/html;charset=utf-8",
       });
 
-      const page = template(body, data, sidebar, aside, pagination);
-
       return this.send(await collectResult(renderThunked(page, {
         deferHydration: false
       })));
-
-      // return this.type('text/html; charset=utf-8').send(template(body, data, sidebar, aside, pagination));
     });
 
     // NB: An arrow function will break use of 'this'
@@ -77,7 +77,7 @@ export default fp(
       const { content } = markdown;
       const vfile = { value: content, data: { base, extension: '.md' } };
       const result = await rawProcessor.process(vfile);
-      return this.type('text/markdown; charset=utf-8').send(String(result));
+      return this.type('text/markdown; charset=utf-8').send(result.toString());
     });
   },
   {

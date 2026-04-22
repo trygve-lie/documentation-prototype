@@ -1,21 +1,6 @@
 import { html } from '@lit-labs/ssr';
 import { nothing } from 'lit';
 
-/**
- * Flattens the render tree into an ordered list of linked nodes via depth-first traversal.
- *
- * @param {{ href: string | null, label: string, children: object[] }[]} nodes
- * @returns {{ href: string, label: string }[]}
- */
-export const flattenTree = (nodes) => {
-  const result = [];
-  const visit = ({ href, label, children }) => {
-    if (href) result.push({ href, label });
-    children.forEach(visit);
-  };
-  nodes.forEach(visit);
-  return result;
-};
 
 /**
  * @param {{ href: string, label: string } | null} prev

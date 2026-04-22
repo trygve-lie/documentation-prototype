@@ -31,3 +31,7 @@ npm run dev
 ```
 
 Starts the server with `--watch`, so it restarts automatically on file changes.
+
+
+## Handy:
+ - https://www.aleksandrhovhannisyan.com/blog/local-code-embeds/

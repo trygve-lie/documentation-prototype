@@ -4,13 +4,14 @@ import matter from 'gray-matter';
 import fp from 'fastify-plugin';
 
 import document from '../../templates/document.js';
-import { renderPagination } from '../navigation/pagination.js';
+
+const EXCLUDE = ['node_modules', 'README.md'];
 
 export default fp(
   async (fastify, {} = {}) => {
     const matches = glob('{elements,docs}/**/*.md', {
       cwd: process.cwd(),
-      exclude: (entry) => entry?.startsWith('.') || entry?.includes('node_modules') || entry?.includes('README.md'),
+      exclude: (entry) => EXCLUDE.some((pattern) => entry?.includes(pattern)),
     });
     for await (const match of matches) {
       const markdown = await readFile(match, 'utf-8');
@@ -26,7 +27,7 @@ export default fp(
       }
 
       fastify.db.insert(url, data.title ?? '', content, data.categories ?? []);
-      fastify.log.info(`Registering ${url} in hierarchy`);
+      fastify.log.debug(`Loading: ${url}`);
 
       fastify.route({
         method: 'GET',
@@ -37,9 +38,7 @@ export default fp(
           const file = fastify.db.get(key);
           try {
             const base = `${request.protocol}://${request.host}`;
-            const { prev, next } = fastify.navigation.neighbors(key);
-            const pagination = renderPagination(prev, next);
-            return reply.mdHTML(file, document, fastify.navigation.render(key), base, pagination);
+            return reply.mdHTML(file, document, fastify.navigation.menu(key), base, fastify.navigation.pagination(key));
           } catch {
             return reply.code(404).type('text/plain').send('404 Not Found');
           }

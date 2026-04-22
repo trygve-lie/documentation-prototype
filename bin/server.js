@@ -52,11 +52,11 @@ await app.register(fastifyStatic, {
 });
 
 app.get('/', async (request, reply) => {
+  const page = document(html`<h1>Hello hello</h1>`, { title: 'Welcome to WARP' });
+
   reply.headers({
       "content-type": "text/html;charset=utf-8",
   });
-
-  const page = document(html`<h1>Hello hello</h1>`, { title: 'Welcome to WARP' });
 
   return reply.send(await collectResult(renderThunked(page, {
     deferHydration: false
@@ -100,7 +100,7 @@ app.get('/search', async (request, reply) => {
   } catch {
     results = [];
   }
-  const sidebar = app.navigation.render('');
+  const sidebar = app.navigation.menu();
   const page = document(search(q, results), { title: 'Search' }, sidebar);
   reply.headers({ 'content-type': 'text/html;charset=utf-8' });
   return reply.send(await collectResult(renderThunked(page, { deferHydration: false })));
@@ -135,7 +135,7 @@ app.setNotFoundHandler((request, reply) => {
 
 try {
   const address = await app.listen({ port: 3000 });
-  app.log.info(`Listening on ${address}`);
+  // app.log.info(`Listening on ${address}`);
 } catch (err) {
   app.log.error(err);
   process.exit(1);

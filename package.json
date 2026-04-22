@@ -8,8 +8,8 @@
   ],
   "scripts": {
     "build": "node bin/build.js",
-    "start": "node bin/server.js",
-    "dev": "node --watch bin/server.js"
+    "start": "node --disable-warning=ExperimentalWarning bin/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch bin/server.js"
   },
   "devDependencies": {
     "esbuild": "0.28.0"
