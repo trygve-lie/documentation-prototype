@@ -77,7 +77,12 @@ export default fp(
       const { content } = markdown;
       const vfile = { value: content, data: { base, extension: '.md' } };
       const result = await rawProcessor.process(vfile);
-      return this.type('text/markdown; charset=utf-8').send(result.toString());
+
+      this.headers({
+          "content-type": "text/markdown; charset=utf-8",
+      });
+
+      return this.send(result.toString());
     });
   },
   {

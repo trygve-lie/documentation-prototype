@@ -7,7 +7,7 @@ export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => h
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${meta.title ? `${meta.title} - Docs` : 'Docs'}</title>
     <style>
-      .cloak:has(:not(:defined)) { animation: 2s step-end fouce-cloak; }
+      .cloak:has(:not(:defined)) { animation: 1s step-end fouce-cloak; }
       @keyframes fouce-cloak {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -41,9 +41,9 @@ export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => h
     </header>
     <label for="nav-toggle" class="nav-backdrop"></label>
     <div class="page">
-      <nav class="sidebar" aria-label="Sidebar navigation">${sidebar}</nav>
-      <main id="main" class="main" tabindex="-1">${body}${pagination}</main>
-      <aside class="toc" aria-label="On this page">${aside}</aside>
+      <nav class="sidebar">${sidebar}</nav>
+      <main class="main">${body}${pagination}</main>
+      <aside class="toc">${aside}</aside>
     </div>
   </body>
 </html>`;

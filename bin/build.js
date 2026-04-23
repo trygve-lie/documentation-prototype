@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 await mkdir('./assets/css', { recursive: true });
 await mkdir('./assets/js', { recursive: true });
 
-const hljsThemePath = require.resolve('highlight.js/styles/github.css');
+const hljsThemePath = require.resolve('highlight.js/styles/a11y-light.css');
 
 await build({
     resolveExtensions: ['.js', '.ts'],
