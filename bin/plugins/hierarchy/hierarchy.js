@@ -7,8 +7,16 @@ import document from '../../templates/document.js';
 
 const EXCLUDE = ['node_modules', 'README.md'];
 
+const formatDuration = (ms) => {
+  if (ms < 1000) return `${ms}ms`;
+  if (ms < 60_000) return `${(ms / 1000).toFixed(2)}s`;
+  return `${(ms / 60_000).toFixed(2)}min`;
+};
+
 export default fp(
   async (fastify, {} = {}) => {
+    const start = performance.now();
+    let count = 0;
     const matches = glob('{elements,docs}/**/*.md', {
       cwd: process.cwd(),
       exclude: (entry) => EXCLUDE.some((pattern) => entry?.includes(pattern)),
@@ -28,6 +36,7 @@ export default fp(
 
       fastify.db.insert(url, data.title ?? '', content, data.categories ?? []);
       fastify.log.debug(`Loading: ${url}`);
+      count++;
 
       fastify.route({
         method: 'GET',
@@ -62,6 +71,8 @@ export default fp(
       });
     }
 
+    const duration = Math.round(performance.now() - start);
+    fastify.log.info(`Loaded ${count} markdown files in ${formatDuration(duration)}`);
   },
   {
     fastify: '5',

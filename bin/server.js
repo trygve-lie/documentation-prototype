@@ -1,5 +1,7 @@
 import { join } from 'node:path';
 
+import { PORT } from './config.js';
+
 import { renderThunked, html } from '@lit-labs/ssr';
 import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
 
@@ -134,7 +136,7 @@ app.setNotFoundHandler((request, reply) => {
 });
 
 try {
-  const address = await app.listen({ port: 3000 });
+  const address = await app.listen({ port: PORT });
   // app.log.info(`Listening on ${address}`);
 } catch (err) {
   app.log.error(err);

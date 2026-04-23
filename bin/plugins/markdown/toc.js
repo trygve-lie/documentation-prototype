@@ -35,5 +35,5 @@ const renderNode = ({ label, href, children }) => {
 
 export const renderToc = (nodes) => {
   if (!nodes.length) return nothing;
-  return html`<ul>${nodes.map(renderNode)}</ul>`;
+  return html`<b>On this page:</b><br><ul>${nodes.map(renderNode)}</ul>`;
 };
