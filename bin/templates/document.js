@@ -1,6 +1,6 @@
 import { html } from '@lit-labs/ssr';
 
-export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => html`<!doctype html>
+export default (body, meta = {}, menu = '', aside = '', pagination = '') => html`<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -41,7 +41,7 @@ export default (body, meta = {}, sidebar = '', aside = '', pagination = '') => h
     </header>
     <label for="nav-toggle" class="nav-backdrop"></label>
     <div class="page">
-      <nav class="sidebar">${sidebar}</nav>
+      <nav class="menu">${menu}</nav>
       <main class="main">${body}${pagination}</main>
       <aside class="toc">${aside}</aside>
     </div>

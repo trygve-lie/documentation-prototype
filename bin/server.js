@@ -102,8 +102,8 @@ app.get('/search', async (request, reply) => {
   } catch {
     results = [];
   }
-  const sidebar = app.navigation.menu();
-  const page = document(search(q, results), { title: 'Search' }, sidebar);
+  const menu = app.navigation.menu();
+  const page = document(search(q, results), { title: 'Search' }, menu);
   reply.headers({ 'content-type': 'text/html;charset=utf-8' });
   return reply.send(await collectResult(renderThunked(page, { deferHydration: false })));
 });

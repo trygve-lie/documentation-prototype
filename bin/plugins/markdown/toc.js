@@ -29,11 +29,11 @@ export const tocPlugin = () => (tree, file) => {
 };
 
 const renderNode = ({ label, href, children }) => {
-  const nested = children.length ? html`<ul>${children.map(renderNode)}</ul>` : nothing;
+  const nested = children.length ? html`<ol>${children.map(renderNode)}</ol>` : nothing;
   return html`<li><a href="${href}">${label}</a>${nested}</li>`;
 };
 
 export const renderToc = (nodes) => {
   if (!nodes.length) return nothing;
-  return html`<b>On this page:</b><br><ul>${nodes.map(renderNode)}</ul>`;
+  return html`<ol><li>On this page:</li>${nodes.map(renderNode)}</ol>`;
 };

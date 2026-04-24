@@ -1,25 +1,35 @@
 import { html } from '@lit-labs/ssr';
 import { nothing } from 'lit';
 
-/**
- * @param {RenderNode} node
- * @param {string | null} currentPath
- */
-const renderNode = ({ label, href, children }, currentPath) => {
-  const nested = children.length
-    ? html`<ul>${children.map((n) => renderNode(n, currentPath))}</ul>`
-    : nothing;
-  const inner = href
-    ? html`<a href="${href}" class="${href === currentPath ? 'active' : nothing}">${label}</a>`
-    : html`<span class="nav-heading">${label}</span>`;
-  return html`<li>${inner}${nested}</li>`;
+const containsActive = (node, activeHref) =>
+  node.href === activeHref || node.children.some(child => containsActive(child, activeHref));
+
+const renderNode = ({ label, href, children }, activeHref, depth = 0) => {
+  if (href) {
+    return html`<li class="${href === activeHref ? 'active' : nothing}"><a href="${href}">${label}</a></li>`;
+  }
+
+  if (depth === 0) {
+    return [
+      html`<li class="nav-heading">${label}</li>`,
+      children.map(child => renderNode(child, activeHref, depth + 1)),
+    ];
+  }
+
+  const isOpen = activeHref ? containsActive({ href, children }, activeHref) : false;
+  return html`<li>
+    <details ?open="${isOpen}">
+      <summary>${label}</summary>
+      <ol>${children.map(child => renderNode(child, activeHref, depth + 1))}</ol>
+    </details>
+  </li>`;
 };
 
 /**
  * @param {RenderNode[]} nodes
- * @param {string | null} currentPath
+ * @param {string | null} activeHref
  */
-export const renderMenu = (nodes, currentPath = null) => {
+export const renderMenu = (nodes, activeHref = null) => {
   if (!nodes.length) return nothing;
-  return html`<ul>${nodes.map((n) => renderNode(n, currentPath))}</ul>`;
+  return html`<ol>${nodes.map(node => renderNode(node, activeHref, 0))}</ol>`;
 };

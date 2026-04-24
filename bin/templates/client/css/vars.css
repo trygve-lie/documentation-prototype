@@ -104,11 +104,11 @@
 
 :root {
   --header-height:  60px;
-  --sidebar-width:  240px;
+  --menu-width:  240px;
   --aside-width:    240px;
   --layout-max-width: 1440px;
 
   --z-header:   30;
-  --z-sidebar:  25;
+  --z-menu:  25;
   --z-backdrop: 20;
 }

@@ -54,14 +54,14 @@ export default fp(
   async (fastify, {} = {}) => {
 
     // NB: An arrow function will break use of 'this'
-    fastify.decorateReply('mdHTML', async function (markdown, template, sidebar = '', base = '', pagination = '') {
+    fastify.decorateReply('mdHTML', async function (markdown, template, menu = '', base = '', pagination = '') {
       const { data, content } = markdown;
       const vfile = { value: content, data: { base, extension: '.html' } };
       const result = await htmlProcessor.process(vfile);
 
       const body = unsafeHTML(result.toString());
       const aside = renderToc(result.data.toc ?? []);
-      const page = template(body, data, sidebar, aside, pagination);
+      const page = template(body, data, menu, aside, pagination);
 
       this.headers({
           "content-type": "text/html;charset=utf-8",

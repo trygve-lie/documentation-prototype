@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   height: 100%;
-  padding-inline: 24px;
+
   gap: 16px;
   max-width: var(--layout-max-width, 1440px);
   margin-inline: auto;
@@ -26,7 +26,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Page grid — sidebar | main | toc
+   Page grid — menu | main | toc
    -------------------------------------------------------------------------- */
 
 .page {
@@ -35,17 +35,17 @@
   min-height: calc(100svh - var(--header-height, 60px));
 }
 
-/* Tablet: show sidebar */
+/* Tablet: show menu */
 @media (min-width: 768px) {
   .page {
-    grid-template-columns: var(--sidebar-width, 260px) 1fr;
+    grid-template-columns: var(--menu-width, 260px) 1fr;
   }
 }
 
-/* Desktop: show sidebar + toc */
+/* Desktop: show menu + toc */
 @media (min-width: 1280px) {
   .page {
-    grid-template-columns: var(--sidebar-width, 240px) 1fr var(--aside-width, 240px);
+    grid-template-columns: var(--menu-width, 240px) 1fr var(--aside-width, 240px);
     max-width: var(--layout-max-width, 1440px);
     margin-inline: auto;
   }
@@ -57,19 +57,7 @@
 
 .main {
   min-width: 0;
-  padding: 40px 24px 80px;
-}
-
-@media (min-width: 768px) {
-  .main {
-    padding: 48px 48px 96px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .main {
-    padding: 48px 64px 128px;
-  }
+  padding: 20px;
 }
 
 /* --------------------------------------------------------------------------
@@ -83,7 +71,7 @@
   height: calc(100svh - var(--header-height, 60px));
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 32px 16px;
+  padding-block-start: 20px;
   border-left: 1px solid var(--c-divider, #e2e2e3);
 }
 
@@ -97,13 +85,17 @@
   }
 }
 
-.toc ul {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.toc ul ul {
+.toc li + li {
+  margin-top: 4px;
+}
+
+.toc ol ol {
   padding-left: 12px;
   margin-top: 4px;
 }
@@ -111,7 +103,7 @@
 .toc a {
   display: block;
   padding: 3px 8px;
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--c-text-2, #000000);
   border-radius: 4px;
