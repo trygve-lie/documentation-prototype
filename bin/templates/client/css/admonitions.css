@@ -1,0 +1,42 @@
+.admonition {
+  margin-block: 20px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--admonition-color);
+  background: var(--admonition-bg);
+  border-radius: 0 6px 6px 0;
+}
+
+.admonition-title {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--admonition-color);
+}
+
+.admonition p:last-child {
+  margin-bottom: 0;
+}
+
+.admonition-note {
+  --admonition-color: var(--c-text-3, #555555);
+  --admonition-bg:   var(--c-gray-soft, rgba(142, 150, 170, 0.14));
+}
+
+.admonition-info {
+  --admonition-color: var(--c-indigo-1, #3451b2);
+  --admonition-bg:   var(--c-indigo-soft, rgba(100, 108, 255, 0.14));
+}
+
+.admonition-tip {
+  --admonition-color: var(--c-green-1, #18794e);
+  --admonition-bg:   var(--c-green-soft, rgba(16, 185, 129, 0.14));
+}
+
+.admonition-warning {
+  --admonition-color: var(--c-yellow-1, #915930);
+  --admonition-bg:   var(--c-yellow-soft, rgba(234, 179, 8, 0.14));
+}
+
+.admonition-danger {
+  --admonition-color: var(--c-red-1, #b8272c);
+  --admonition-bg:   var(--c-red-soft, rgba(244, 63, 94, 0.14));
+}

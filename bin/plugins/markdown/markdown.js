@@ -10,6 +10,7 @@ import remarkParse from 'remark-parse';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import remarkDirective from 'remark-directive';
 import { unified } from 'unified';
 
 import javascript from 'highlight.js/lib/languages/javascript';
@@ -23,10 +24,13 @@ import fp from 'fastify-plugin';
 
 import { tocPlugin, renderToc } from './toc.js';
 import { linkRewritePlugin } from './links.js';
+import { admonitionsPlugin } from './admonitions.js';
 
 const htmlProcessor = unified()
   .use(remarkParse)
   .use(remarkGfm)
+  .use(remarkDirective)
+  .use(admonitionsPlugin)
   .use(linkRewritePlugin)
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(rehypeRaw)
